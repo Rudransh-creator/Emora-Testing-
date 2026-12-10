@@ -5,12 +5,9 @@
 #include <esp_system.h>
 #include <time.h>
 
-// ========================================
-// EMORA CONFIGURATION
-// ========================================
 
-const char* WIFI_SSID = "Admin’s iPhone";
-const char* WIFI_PASSWORD = "12345678";
+const char* WIFI_SSID = "SSID";
+const char* WIFI_PASSWORD = "PASSWORD";
 
 const char* DEVICE_SERIAL = "EMORA-001";
 const char* DEVICE_TOKEN = "d46eac13b4477247b79a5c72c7efc4a2d457031ca0b78dad77508fd6d65704f3";
@@ -36,13 +33,11 @@ p/SgguMh1YQdc4acLa/KNJvxn7kjNuK8YAOdgLOaVsjh4rsUecrNIdSUtUlD
 -----END CERTIFICATE-----
 )PEM";
 
-// Optional secondary ntfy notification.
+
 const bool ENABLE_NTFY = false;
 const char* NTFY_TOPIC = "YOUR_NTFY_TOPIC";
 
-// ========================================
-// HARDWARE CONFIGURATION
-// ========================================
+
 
 const int SWITCH_PINS[] = {D0, D1, D2, D3, D4, D5};
 const int NUM_SWITCHES = 6;
@@ -63,9 +58,7 @@ unsigned long lastDebounceTime[6] = {
   0, 0, 0, 0, 0, 0
 };
 
-// ========================================
-// BUZZER
-// ========================================
+
 
 void buzzPattern(
   int count,
@@ -84,9 +77,7 @@ void buzzPattern(
   }
 }
 
-// ========================================
-// WIFI
-// ========================================
+
 
 bool connectWiFi() {
   if (WiFi.status() == WL_CONNECTED) {
@@ -134,9 +125,6 @@ bool syncClock() {
   return time(nullptr) > 1700000000;
 }
 
-// ========================================
-// UNIQUE EVENT ID
-// ========================================
 
 String generateEventId() {
   char id[33];
@@ -153,9 +141,7 @@ String generateEventId() {
   return String(id);
 }
 
-// ========================================
-// SUPABASE COMMUNICATION
-// ========================================
+
 
 bool postEmoraAlert(int index) {
   // Reuse the same event ID for all retries.
@@ -232,9 +218,6 @@ bool postEmoraAlert(int index) {
   return false;
 }
 
-// ========================================
-// OPTIONAL NTFY BACKUP
-// ========================================
 
 bool postNtfyAlert(int index) {
   if (!connectWiFi()) return false;
@@ -267,9 +250,6 @@ bool postNtfyAlert(int index) {
   return httpCode >= 200 && httpCode < 300;
 }
 
-// ========================================
-// SETUP
-// ========================================
 
 void setup() {
   Serial.begin(115200);
@@ -289,9 +269,6 @@ void setup() {
   buzzPattern(1, 200, 0, BUZZ_FREQ_HZ);
 }
 
-// ========================================
-// MAIN LOOP
-// ========================================
 
 void loop() {
   unsigned long now = millis();
